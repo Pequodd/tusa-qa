@@ -640,7 +640,7 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; border
 </header>
 <main class="frame" id="report">
 <section id="findings"><div class="section-heading finding-heading"><h2>Новые правки</h2><button class="add-finding" type="button">Добавить правку</button></div>
-<p id="shared-findings-error" class="shown" role="status" hidden>Общие правки пока не загрузились. <a href="https://github.com/Pequodd/tusa-qa/issues" target="_blank" rel="noopener">Открыть GitHub</a></p>
+<p id="shared-findings-error" class="shown" role="status" hidden>Общие правки пока не загрузились. Обнови страницу, чтобы повторить загрузку.</p>
 <div class="device-filters" role="group" aria-label="Новые правки по экрану">
 <button type="button" data-device="all" aria-controls="findings-list" aria-pressed="true">Все</button>
 <button type="button" data-device="desktop" aria-controls="findings-list" aria-pressed="false">Десктоп</button><button type="button" data-device="mobile" aria-controls="findings-list" aria-pressed="false">Мобильная версия</button>
@@ -725,7 +725,7 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; border
       <div class="finding-gallery"><div class="evidence-set" data-evidence-device="desktop" role="group" aria-label="Десктоп"><p>Десктоп</p><div class="gallery"><button type="button" class="evidence" data-asset="comparison-about-decor.jpg" aria-label="Открыть изображение. Визуальное сравнение"><img alt="" width="1048" height="508" loading="lazy" decoding="async" src="./assets/comparison-about-decor.jpg"><span>Визуальное сравнение</span></button></div></div></div><div class="ref"><a href="https://new.thoutusa.ru/about" target="_blank" rel="noopener">На сайте</a> · <a href="https://www.figma.com/design/WUXwwk31bJqhkKCbMEPOs9/TUSA?node-id=3298-12566" target="_blank" rel="noopener">В Figma</a><button type="button" class="record-delete" data-archive-card>Удалить правку</button></div></div></details><details class="record" id="N20" data-devices="mobile">
       <summary><span class="case-key">N20</span><span class="case-title">На пяти страницах изображения остаются пустыми на отдельных ширинах</span><span class="pill p1">Важно</span></summary>
       <div class="record-body"><dl class="result"><div><dt>Где посмотреть</dt><dd>В Chrome открыть «Афишу» на 640 px при DPR 1, «Охоту» на 375 px при DPR 1, THOUSUKA на 820 px при DPR 1, TUSA и «ДУХ» на 414 px при DPR 4. Прокрутить до блоков со скриншотов.</dd></div><div><dt>Как должно быть</dt><dd>В первом экране и в блоках с фотографиями загружается изображение для текущей ширины.</dd></div>
-      <div><dt>Что сейчас</dt><dd>На всех пяти страницах запрос нужного варианта начинался, но за 18 секунд не завершался. В этих местах остался пустой фон.</dd></div><div><dt>Что сделать</dt><dd>Проверить выдачу и кэш браузерных вариантов 384, 640 и 828 px с заголовками запроса Chrome. При сбое показывать резервное изображение или состояние ошибки. Точные файлы и размеры есть в GitHub Issue #12.</dd></div></dl>
+      <div><dt>Что сейчас</dt><dd>На всех пяти страницах запрос нужного варианта начинался, но за 18 секунд не завершался. В этих местах остался пустой фон.</dd></div><div><dt>Что сделать</dt><dd>Проверить выдачу и кэш браузерных вариантов 384, 640 и 828 px с заголовками запроса Chrome. При сбое показывать резервное изображение или состояние ошибки. На «Афише» проверить lp-events-hero.jpg (640 px), на «Охоте» — lp-okhota-why-2-1102.jpg (384 px). Вариант 828 px проверить для lp-thousuka-final.jpg, lp-tusa-why-2-1029.jpg и lp-spirit-why-2-1102b.jpg.</dd></div></dl>
       <div class="finding-gallery"><div class="evidence-set" data-evidence-device="mobile" role="group" aria-label="Мобильная версия"><p>Мобильная версия</p><div class="gallery"><button type="button" class="evidence" data-asset="recheck-responsive-image-timeout.jpg" aria-label="Открыть изображение. Текущая реализация"><img alt="" width="1456" height="1130" loading="lazy" decoding="async" src="./assets/recheck-responsive-image-timeout.jpg"><span>Текущая реализация</span></button></div></div></div><div class="ref"><a href="https://new.thoutusa.ru/directions/events" target="_blank" rel="noopener">На сайте</a><button type="button" class="record-delete" data-archive-card>Удалить правку</button></div></div></details></div></section>
 <section id="regression"><div class="section-heading"><h2>Прошлые правки</h2><p>По ЛК номера как в доке. На главной D — десктоп, M — мобилка. <a href="https://docs.google.com/document/d/1DnK7hHJsMp0smMUiJmNrM_teb4rsKxQV1zGDvQmqWF0/edit?usp=sharing" target="_blank" rel="noopener">Документ с правками</a></p></div>
 <div class="controls"><label>Поиск <input id="query" type="search" placeholder="Номер, название или текст"></label>
@@ -965,7 +965,7 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; border
   </form>
 </dialog>
 <template id="manual-finding-template"><details class="record"><summary><span class="case-key"></span><span class="case-title"></span><span class="pill"></span></summary>
-  <div class="record-body"><dl class="result"><div><dt>Описание</dt><dd class="manual-description"></dd></div></dl><div class="finding-gallery" hidden></div><div class="ref"><a target="_blank" rel="noopener"></a><button type="button" class="record-delete" data-archive-card>Удалить правку</button></div></div></details></template>
+  <div class="record-body"><dl class="result"><div><dt>Описание</dt><dd class="manual-description"></dd></div></dl><div class="finding-gallery" hidden></div><div class="ref"><button type="button" class="record-delete" data-archive-card>Удалить правку</button></div></div></details></template>
 <template id="manual-board-card-template"><li class="board-card"><a class="board-card-link" draggable="false"><span class="case-key"></span><span class="pill"></span><span class="board-card-title"></span></a><button class="board-grip" type="button" aria-haspopup="dialog" title="Перетащить или открыть действия"><span aria-hidden="true"></span></button></li></template>
 <dialog id="viewer" aria-label="Просмотр скриншота"><form method="dialog"><p id="caption"></p><button aria-label="Закрыть изображение" autofocus>Закрыть</button></form><div class="viewer-image"><img alt="Скриншот для проверки"></div></dialog>
 
@@ -1108,7 +1108,6 @@ openHash();
 (() => {
   const storageKey = 'tusa-qa-kanban-v1';
   const manualPrefix = 'tusa-qa-manual-v1:';
-  const issueRoot = 'https://github.com/Pequodd/tusa-qa/issues/';
   const githubRepo = 'https://api.github.com/repos/Pequodd/tusa-qa';
   const issueFeed = githubRepo + '/issues';
   const publisher = 'https://tusa-qa-publisher.cherrygnome2051.chatgpt.site';
@@ -1250,18 +1249,15 @@ openHash();
       if (sources?.length) screenshots.append(manualScreenshot(device, sources));
     }
     screenshots.hidden = !screenshots.firstElementChild;
-    const reference = record.querySelector('.ref a');
     if (entry.number) {
       record.dataset.published = 'true';
-      reference.href = issueRoot + entry.number;
-      reference.textContent = 'Открыть в GitHub';
     } else {
       const publish = document.createElement('button');
       publish.type = 'button';
       publish.className = 'manual-publish-draft';
       publish.textContent = 'Открыть черновик';
       publish.addEventListener('click', () => openManualDialog(entry));
-      reference.replaceWith(publish);
+      record.querySelector('.ref').prepend(publish);
     }
     card.dataset.card = entry.id;
     card.querySelector('a').href = '#' + entry.id;
@@ -1493,7 +1489,7 @@ openHash();
 
   async function publishIssue(entry, attempt, images) {
     if (location.origin !== 'https://pequodd.github.io') {
-      throw new Error('Чтобы опубликовать правку, открой отчёт на GitHub Pages.');
+      throw new Error('Чтобы опубликовать правку, открой онлайн-отчёт.');
     }
     const response = await fetch(publisher + '/findings', {
       method: 'POST',
@@ -1604,7 +1600,7 @@ openHash();
         const result = await publishIssue(entry, attempt, images);
         publisherBot = result.bot;
         saved = fromIssue(result.issue);
-        if (!saved) throw new Error('Карточка создана в GitHub. Обнови отчёт, чтобы увидеть её.');
+        if (!saved) throw new Error('Правка опубликована. Обнови отчёт, чтобы увидеть её.');
         if (attempt.draft) {
           try { await removeDraft(attempt.draft); }
           catch { storageNotice.hidden = false; }
