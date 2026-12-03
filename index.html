@@ -533,7 +533,7 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; border
 .manual-upload .clear-screenshot { margin-top: 4px; padding: 3px 9px; background: transparent; font-size: 13px; }
 .manual-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
 .manual-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.manual-actions button[type="submit"] { background: var(--blue); color: #fff; }
+.manual-actions button.manual-primary { background: var(--blue); color: #fff; }
 .manual-actions button:disabled { opacity: .65; cursor: default; }
 .manual-publish-draft { padding: 0; border: 0; background: transparent; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
 #manual-finding-form #manual-finding-error { color: #a12d3a; }
@@ -961,7 +961,7 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; border
     <label>Описание<textarea name="description" required maxlength="4000" rows="4"></textarea></label>
     <div class="manual-upload" data-upload-device="desktop" hidden><p id="paste-label-desktop">Скриншот · десктоп</p><div class="manual-paste" tabindex="0" role="group" aria-labelledby="paste-label-desktop" aria-describedby="paste-hint-desktop"><span id="paste-hint-desktop">Нажми сюда и вставь через Ctrl+V</span><img alt="Вставленный скриншот" hidden></div><button type="button" class="clear-screenshot" hidden>Убрать скриншот</button></div><div class="manual-upload" data-upload-device="mobile" hidden><p id="paste-label-mobile">Скриншот · мобильная версия</p><div class="manual-paste" tabindex="0" role="group" aria-labelledby="paste-label-mobile" aria-describedby="paste-hint-mobile"><span id="paste-hint-mobile">Нажми сюда и вставь через Ctrl+V</span><img alt="Вставленный скриншот" hidden></div><button type="button" class="clear-screenshot" hidden>Убрать скриншот</button></div>
     <p id="manual-finding-error" role="alert" hidden></p>
-    <div class="manual-actions"><button type="button" id="manual-finding-cancel">Отмена</button><button type="submit" value="draft">Сохранить в браузере</button><button type="submit" value="publish" hidden>Опубликовать правку</button></div>
+    <div class="manual-actions"><button type="button" id="manual-finding-cancel">Отмена</button><button type="submit" value="draft" class="manual-primary">Сохранить в браузере</button><button type="submit" value="publish" class="manual-primary" hidden>Опубликовать правку</button></div>
   </form>
 </dialog>
 <template id="manual-finding-template"><details class="record"><summary><span class="case-key"></span><span class="case-title"></span><span class="pill"></span></summary>
@@ -1372,6 +1372,8 @@ openHash();
   function updatePublicationUI() {
     if (manualBusy) return;
     manualPublish.hidden = !publisherReady;
+    manualSave.textContent = publisherReady ? 'Сохранить черновик' : 'Сохранить в браузере';
+    manualSave.classList.toggle('manual-primary', !publisherReady);
     publicationNotice.hidden = Boolean(publisherReady);
     publicationCopy.hidden = !publisherReady;
   }
@@ -1629,7 +1631,6 @@ openHash();
     } finally {
       manualBusy = false;
       for (const control of controls) control.disabled = false;
-      manualSave.textContent = 'Сохранить в браузере';
       manualPublish.textContent = 'Опубликовать правку';
       updatePublicationUI();
     }
